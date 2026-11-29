@@ -80,6 +80,23 @@ Scenariusz: Termin zajęty
 
 ## 3.4. Reguły biznesowe
 
-| ID    | Reguła                                                                |
-| ----- | --------------------------------------------------------------------- |
-| RB-01 | np. Rezerwację można anulować najpóźniej 24 h przed jej rozpoczęciem. |
+<!-- Reguła opisuje, jak działa dziedzina, niezależnie od ekranu i technologii. Scenariusze w historyjkach przywołują regułę przez identyfikator, zamiast powtarzać jej treść. Źródło: ustalenia z wywiadu (U-xx) w protokole z 2026-11-21. -->
+
+| ID    | Reguła                                                                                                                                                                                                                                                                                | Źródło     | Dotyczy                           |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------- |
+| RB-01 | Rezerwacja złożona na Wolny termin otrzymuje status POTWIERDZONA w chwili zapisania. Usługodawca nie zatwierdza jej osobno i nie ma stanu oczekiwania na potwierdzenie.                                                                                                               | U-07       | WF-01, US-01                      |
+| RB-02 | Na Usługę oznaczoną jako wymagającą Konsultacji Klient może zarezerwować Termin tylko wtedy, gdy ma Rezerwację Konsultacji w statusie ZREALIZOWANA. Konsultacja jest Usługą o czasie trwania 15 minut i cenie 0 zł.                                                                   | U-08       | WF-11, WF-12, US-09               |
+| RB-03 | Klient może rezerwować Terminy wyłącznie w Horyzoncie rezerwacji, domyślnie 60 dni od dnia złożenia Rezerwacji. Terminów późniejszych system nie pokazuje.                                                                                                                            | U-09       | WF-03, WF-25, US-03               |
+| RB-04 | Między złożeniem Rezerwacji a jej Terminem musi minąć co najmniej Minimalne wyprzedzenie, domyślnie 2 godziny. Terminów bliższych system nie pokazuje.                                                                                                                                | U-10       | WF-03, WF-25, US-03               |
+| RB-05 | Po każdej Rezerwacji system blokuje u tego samego Pracownika Czas buforowy przypisany do Usługi: domyślnie 5 minut po manicure, 15 minut po strzyżeniu, 30 minut po koloryzacji. Czas buforowy liczy się do kolizji Terminów tak samo jak czas trwania Usługi.                        | U-11       | WF-03, WF-12, US-03               |
+| RB-06 | Klient może anulować Rezerwację Linkiem do anulowania najpóźniej 24 godziny przed Terminem (Reguła anulowania). Po upływie tego czasu link przestaje działać i Rezerwację może anulować wyłącznie Administrator; taka Rezerwacja otrzymuje status ANULOWANA, a nie NIEOBECNA.         | U-15, U-16 | WF-07, WF-08, US-06, US-07        |
+| RB-07 | Klient, który ma dwie Nieobecności, traci możliwość samodzielnej rezerwacji na publicznej stronie rezerwacji. Rezerwację dla takiego Klienta może założyć wyłącznie Administrator, który decyduje o tym indywidualnie. Blokadę zdejmuje Administrator.                                | U-17       | WF-09, WF-10, US-08               |
+| RB-08 | Każda Rezerwacja wymaga numeru telefonu Klienta. Adres e-mail jest wymagany przy Rezerwacji złożonej samodzielnie przez Klienta, a opcjonalny przy Rezerwacji założonej przez Administratora. Klient bez adresu e-mail dostaje Powiadomienia wyłącznie kanałem SMS.                   | U-14, U-23 | WF-05, WF-06, WF-19, US-01, US-05 |
+| RB-09 | Potwierdzenie Rezerwacji wysyłane jest niezwłocznie po jej złożeniu, informacja o Anulowaniu rezerwacji niezwłocznie po anulowaniu, a Przypomnienie dzień przed Terminem o godzinie 18.00. Rezerwacja złożona po tej godzinie w dniu poprzedzającym Termin nie dostaje Przypomnienia. | U-25       | WF-18, WF-19, US-13               |
+
+Dwie rzeczy, których klient nie rozstrzygnął i które domykamy w M3, przy modelu dziedziny:
+
+- **Okres ważności Konsultacji (RB-02).** Nie ustalono, czy Konsultacja odbyta pół roku wcześniej nadal uprawnia do rezerwacji rozjaśniania. Do czasu rozstrzygnięcia przyjmujemy, że uprawnia bez ograniczenia czasowego.
+- **Zerowanie licznika Nieobecności (RB-07).** Nie ustalono, czy licznik zeruje się po jakimś czasie albo po zrealizowanej wizycie. Do czasu rozstrzygnięcia licznik nie zeruje się samoczynnie.
+
+Drugie Przypomnienie, wysyłane rano w dniu wizyty, o które pytał klient (U-25), nie wchodzi do zakresu MVP. Służy głównie usługodawcy, który chce zdążyć obsadzić zwolniony Termin, a nie Klientowi, i wraca jako kandydat na rozszerzenie po MVP.
