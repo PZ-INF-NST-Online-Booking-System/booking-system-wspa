@@ -8,24 +8,30 @@
 
 ```mermaid
 
-C4Context
-    title Diagram kontekstu - System rezerwacji wizyt
 
-    Person(klient, "Klient", "Rezerwuje wizyty bez konta i anuluje je linkiem z wiadomości")
-    Person(pracownik, "Pracownik", "Loguje się i przegląda swój dzień")
-    Person(admin, "Administrator", "Właścicielka lub recepcja; zarządza usługami, pracownikami, grafikami, kartoteką i konfiguracją")
+flowchart LR
+    subgraph ACTORS["Użytkownicy systemu"]
+        direction TB
+        K["Klient<br/>Rezerwuje i anuluje wizyty"]
+        P["Pracownik<br/>Przegląda swój grafik"]
+        A["Administrator<br/>Zarządza salonem i rezerwacjami"]
+    end
 
-    System(sys, "System rezerwacji wizyt", "Obsługuje rezerwacje wizyt w salonie")
+    SYS["SYSTEM REZERWACJI WIZYT<br/>Obsługa rezerwacji wizyt w salonie"]
 
-    System_Ext(mail, "Serwer poczty elektronicznej", "Wysyła potwierdzenia, przypomnienia i informacje o anulowaniu")
-    System_Ext(sms, "Bramka SMS", "Wysyła powiadomienia SMS przez API operatora")
+    subgraph EXTERNAL["Systemy zewnętrzne"]
+        direction TB
+        MAIL["Serwer poczty elektronicznej"]
+        SMS["Bramka SMS"]
+    end
 
-    Rel(klient, sys, "Rezerwuje wizyty i anuluje je linkiem z wiadomości", "HTTPS")
-    Rel(pracownik, sys, "Loguje się i przegląda swój dzień", "HTTPS")
-    Rel(admin, sys, "Zarządza usługami, pracownikami, grafikami, kartoteką i konfiguracją", "HTTPS")
+    K -->|"HTTPS: rezerwacje i anulowanie"| SYS
+    P -->|"HTTPS: przeglądanie grafiku"| SYS
+    A -->|"HTTPS: zarządzanie systemem"| SYS
 
-    Rel(sys, mail, "Wysyła potwierdzenia, przypomnienia i informacje o anulowaniu", "SMTP")
-    Rel(sys, sms, "Wysyła powiadomienia SMS", "API operatora")
+    SYS -->|"SMTP: wysyłanie powiadomień"| MAIL
+    SYS -->|"API operatora: wysyłanie SMS"| SMS
+
 
 ```
 
