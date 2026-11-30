@@ -14,7 +14,10 @@ flowchart LR
         direction TB
         K["Klient<br/>Rezerwuje i anuluje wizyty"]
         P["Pracownik<br/>Przegląda swój grafik"]
-        A["Administrator<br/>Zarządza salonem i rezerwacjami"]
+        A["Administrator
+Właścicielka lub recepcja
+Zarządza usługami, pracownikami,
+grafikami, kartoteką i konfiguracją"]
     end
 
     SYS["SYSTEM REZERWACJI WIZYT<br/>Obsługa rezerwacji wizyt w salonie"]
