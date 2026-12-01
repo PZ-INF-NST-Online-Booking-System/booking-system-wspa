@@ -58,30 +58,416 @@ Kryteria akceptacji w formacie Given/When/Then (Zakładając/Gdy/Wtedy). Min. 2 
 Historyjka spełnia INVEST.
 -->
 
-### US-01: Rezerwacja wolnego zasobu
+Dane w scenariuszach: Usługodawca ma Pracowników Kasię, Basię i Olę oraz właścicielkę (Administrator). Usługi z domyślnym Czasem buforowym (RB-05): „Strzyżenie damskie” 45 minut, 80 zł; „Manicure” 60 minut, 70 zł; „Koloryzacja” 150 minut, 300 zł; „Rozjaśnianie” 180 minut, 400 zł, wymaga Konsultacji; „Konsultacja” 15 minut, 0 zł. Dzień bieżący w scenariuszach: wtorek 8.12.2026, godz. 12:00. Szacunek: S, M albo L (wielkość pracy względem pozostałych historyjek).
 
-**Jako** Klient **chcę** zarezerwować wolną salę w wybranym terminie, **aby** mieć pewność, że będzie dostępna na moje zajęcia.
+### US-01: Rezerwacja wolnego terminu
 
-- Wymaganie: WF-01 · Priorytet: M · Szacunek: [punkty / S-M-L]
+**Jako** Klient **chcę** zarezerwować wybraną Usługę u wybranego Pracownika w Wolnym terminie bez zakładania konta, **aby** umówić się o dowolnej porze bez dzwonienia do salonu.
+
+- Wymagania: WF-01, WF-05 · Reguły: RB-01, RB-08 · Priorytet: M · Szacunek: M
 
 **Kryteria akceptacji:**
 
 ```gherkin
 Scenariusz: Udana rezerwacja
-  Zakładając że jestem zalogowanym Klientem
-  I sala 2.14 jest wolna 12.11 w godz. 10:00–12:00
-  Gdy wybiorę tę salę i ten termin i potwierdzę rezerwację
-  Wtedy rezerwacja otrzyma status POTWIERDZONA
-  I otrzymam e-mail z potwierdzeniem
+  Zakładając że Kasia ma Wolny termin w piątek 11.12.2026 o 10:00 na „Strzyżenie damskie”
+  Gdy Klient wybierze tę Usługę, Kasię i ten Termin
+  I poda imię Anna, nazwisko Nowak, telefon 600 100 200 i e-mail anna.nowak@example.com
+  I zaznaczy zgodę na przetwarzanie danych
+  Wtedy system utworzy Rezerwację ze statusem wynikającym z RB-01
+  I godzina 10:00 przestanie być Wolnym terminem u Kasi
 
-Scenariusz: Termin zajęty
-  Zakładając że sala 2.14 jest zajęta 12.11 w godz. 11:00–13:00
-  Gdy spróbuję zarezerwować ją na 10:00–12:00
-  Wtedy zobaczę komunikat o kolizji terminów
-  I rezerwacja nie zostanie utworzona
+Scenariusz: Brak wymaganych danych kontaktowych
+  Zakładając że Kasia ma Wolny termin w piątek 11.12.2026 o 10:00
+  Gdy Klient poda imię Anna i nazwisko Nowak, ale pominie numer telefonu
+  Wtedy system nie utworzy Rezerwacji
+  I pokaże komunikat, że numer telefonu jest wymagany (RB-08)
+
+Scenariusz: Brak adresu e-mail przy samodzielnej rezerwacji
+  Zakładając że Kasia ma Wolny termin w piątek 11.12.2026 o 10:00
+  Gdy Klient poda imię Anna, nazwisko Nowak i telefon 600 100 200, ale pominie adres e-mail
+  Wtedy system nie utworzy Rezerwacji
+  I pokaże komunikat, że adres e-mail jest wymagany (RB-08)
+
+Scenariusz: Brak zgody na przetwarzanie danych
+  Zakładając że Klient wypełnił wszystkie dane kontaktowe wymagane przez RB-08
+  Gdy nie zaznaczy zgody na przetwarzanie danych i kliknie „Zarezerwuj”
+  Wtedy system nie utworzy Rezerwacji
+  I pokaże komunikat o wymaganej zgodzie
 ```
 
-### US-02: …
+### US-02: Wybór dowolnego Pracownika
+
+**Jako** Klient **chcę** wybrać opcję „dowolny Pracownik”, **aby** umówić się na najbliższy termin, gdy nie zależy mi na konkretnej osobie.
+
+- Wymagania: WF-02 · Priorytet: S · Szacunek: M
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Przydział do wolnego Pracownika
+  Zakładając że w piątek 11.12.2026 o 12:00 wolne są Ola i właścicielka, a Kasia i Basia mają Rezerwacje
+  Gdy Klient wybierze „Strzyżenie damskie” i opcję „dowolny Pracownik” na ten Termin
+  Wtedy system przydzieli Rezerwację Oli
+  I właścicielka pozostanie wolna
+
+Scenariusz: Właścicielka jest wybierana jako ostatnia
+  Zakładając że w piątek 11.12.2026 o 12:00 wolna jest tylko właścicielka
+  Gdy Klient wybierze „Strzyżenie damskie” i opcję „dowolny Pracownik” na ten Termin
+  Wtedy system przydzieli Rezerwację właścicielce
+
+Scenariusz: Brak wolnego Pracownika
+  Zakładając że w piątek 11.12.2026 o 12:00 wszyscy Pracownicy mają Rezerwacje
+  Gdy Klient wybierze opcję „dowolny Pracownik”
+  Wtedy system nie zaproponuje godziny 12:00 jako Wolnego terminu
+```
+
+### US-03: Wyznaczanie Wolnych terminów
+
+**Jako** Klient **chcę** widzieć wyłącznie terminy faktycznie wolne, **aby** nie rezerwować godziny, której salon i tak nie obsłuży.
+
+- Wymagania: WF-03 · Reguły: RB-03, RB-04, RB-05 · Priorytet: M · Szacunek: L
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Horyzont rezerwacji
+  Zakładając że dziś jest wtorek 8.12.2026 i obowiązuje Horyzont rezerwacji z RB-03
+  Gdy Klient przegląda Wolne terminy Kasi
+  Wtedy najpóźniejszym pokazanym dniem jest 6.02.2027
+  I terminy od 7.02.2027 nie są pokazywane
+
+Scenariusz: Minimalne wyprzedzenie
+  Zakładając że dziś jest wtorek 8.12.2026, godz. 12:00, a Ola ma wolne godziny 13:00 i 14:00
+  Gdy Klient przegląda Wolne terminy Oli na dziś
+  Wtedy godzina 13:00 nie jest pokazywana (RB-04)
+  I godzina 14:00 jest pokazywana
+
+Scenariusz: Czas buforowy po Usłudze
+  Zakładając że Kasia ma Rezerwację „Strzyżenie damskie” w piątek 11.12.2026 o 10:00-10:45
+  Gdy Klient przegląda Wolne terminy Kasi na ten dzień
+  Wtedy najwcześniejszy Wolny termin po tej Rezerwacji to 11:00 (RB-05)
+  I godzina 10:45 nie jest pokazywana
+
+Scenariusz: Pracownik nie pracuje w danym dniu
+  Zakładając że Basia pracuje w poniedziałki, środy i piątki
+  Gdy Klient przegląda Wolne terminy Basi na wtorek 15.12.2026
+  Wtedy system nie pokazuje żadnego Wolnego terminu
+```
+
+### US-04: Zabezpieczenie przed podwójną rezerwacją
+
+**Jako** Administrator **chcę**, aby system nie przyjmował dwóch Rezerwacji tego samego Pracownika na ten sam czas, **aby** nie przepraszać Klienta rabatem za kolizję terminów.
+
+- Wymagania: WF-04 · Priorytet: M · Szacunek: M
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Dwóch Klientów wybiera ten sam Termin
+  Zakładając że Ola ma Wolny termin w piątek 11.12.2026 o 14:00
+  I Anna Nowak i Maria Kowalska otworzyły formularz tej Rezerwacji
+  Gdy Anna zatwierdzi Rezerwację jako pierwsza
+  I potem Maria zatwierdzi Rezerwację na ten sam Termin
+  Wtedy system utworzy tylko Rezerwację Anny
+  I pokaże Marii komunikat, że Termin został zajęty
+  I zaproponuje inne Wolne terminy
+
+Scenariusz: Rezerwacja zachodząca na trwającą Usługę
+  Zakładając że Kasia ma Rezerwację „Koloryzacja” w piątek 11.12.2026 o 10:00-12:30
+  Gdy Administrator spróbuje założyć dla Kasi Rezerwację „Strzyżenie damskie” na 11:00
+  Wtedy system nie utworzy Rezerwacji
+  I pokaże komunikat o kolizji z istniejącą Rezerwacją
+```
+
+### US-05: Rezerwacja telefoniczna założona przez Administratora
+
+**Jako** Administrator **chcę** założyć Rezerwację w imieniu Klienta, który zadzwonił, także gdy nie ma adresu e-mail, **aby** nie odmawiać stałym Klientom, którzy nie korzystają z poczty.
+
+- Wymagania: WF-06 · Reguły: RB-01, RB-08 · Priorytet: M · Szacunek: S
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Rezerwacja dla Klienta bez e-maila
+  Zakładając że Kasia ma Wolny termin w poniedziałek 14.12.2026 o 9:00 na „Strzyżenie damskie”
+  Gdy Administrator założy Rezerwację dla Zofii Wiśniewskiej, telefon 600 200 300, bez adresu e-mail
+  Wtedy system utworzy Rezerwację ze statusem wynikającym z RB-01
+  I wybierze dla Zofii Wiśniewskiej wyłącznie kanał SMS (RB-08)
+
+Scenariusz: Brak numeru telefonu
+  Zakładając że Administrator zakłada Rezerwację dla Zofii Wiśniewskiej
+  Gdy pominie numer telefonu
+  Wtedy system nie utworzy Rezerwacji
+  I pokaże komunikat, że numer telefonu jest wymagany (RB-08)
+```
+
+### US-06: Anulowanie Rezerwacji przez Klienta
+
+**Jako** Klient **chcę** anulować swoją Rezerwację linkiem z wiadomości, **aby** zwolnić Termin bez dzwonienia do salonu.
+
+- Wymagania: WF-07 · Reguły: RB-06, RB-09 · Priorytet: M · Szacunek: M
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Anulowanie w granicach Reguły anulowania
+  Zakładając że Anna Nowak ma Rezerwację u Kasi w piątek 11.12.2026 o 10:00
+  Gdy w czwartek 10.12.2026 o 9:00 użyje Linku do anulowania
+  Wtedy Rezerwacja dostanie status ANULOWANA
+  I godzina 10:00 u Kasi znów będzie Wolnym terminem
+  I Anna dostanie informację o Anulowaniu rezerwacji (RB-09)
+
+Scenariusz: Anulowanie po upływie Reguły anulowania
+  Zakładając że Anna Nowak ma Rezerwację u Kasi w piątek 11.12.2026 o 10:00
+  Gdy w czwartek 10.12.2026 o 11:00 użyje Linku do anulowania
+  Wtedy Rezerwacja zachowa dotychczasowy status (RB-06)
+  I system pokaże komunikat z prośbą o kontakt telefoniczny z salonem
+```
+
+### US-07: Anulowanie Rezerwacji przez Administratora po upływie Reguły anulowania
+
+**Jako** Administrator **chcę** anulować Rezerwację na telefoniczną prośbę Klienta, gdy jego link już nie działa, **aby** odróżnić Klienta, który uprzedził, od takiego, który nie przyszedł.
+
+- Wymagania: WF-08 · Reguły: RB-06 · Priorytet: M · Szacunek: S
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Telefoniczne odwołanie po upływie Reguły anulowania
+  Zakładając że Anna Nowak ma Rezerwację u Kasi w piątek 11.12.2026 o 10:00
+  I w piątek 11.12.2026 o 8:00 zadzwoniła z prośbą o odwołanie
+  Gdy Administrator anuluje tę Rezerwację
+  Wtedy Rezerwacja dostanie status ANULOWANA, a nie NIEOBECNA (RB-06)
+  I godzina 10:00 u Kasi znów będzie Wolnym terminem
+
+Scenariusz: Anulowanie po upływie Terminu
+  Zakładając że Rezerwacja Anny Nowak u Kasi była w piątek 11.12.2026 o 10:00
+  Gdy w piątek 11.12.2026 o 15:00 Administrator spróbuje ją anulować
+  Wtedy system nie zmieni statusu Rezerwacji
+  I zaproponuje oznaczenie Nieobecności zamiast Anulowania
+```
+
+### US-08: Oznaczenie Nieobecności i blokada samodzielnej rezerwacji
+
+**Jako** Administrator **chcę** oznaczać Klientów, którzy nie przyszli, i blokować im samodzielną rezerwację po powtórzeniu, **aby** nie tracić kolejnych godzin pracy na osoby, które nie przychodzą.
+
+- Wymagania: WF-09, WF-10 · Reguły: RB-07 · Priorytet: S · Szacunek: M
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Oznaczenie pierwszej Nieobecności
+  Zakładając że Termin Rezerwacji Anny Nowak minął w piątek 11.12.2026 o 10:45, a Anna nie przyszła i nie odwołała Rezerwacji
+  I Anna nie ma wcześniej żadnej Nieobecności
+  Gdy Administrator oznaczy Nieobecność
+  Wtedy Rezerwacja dostanie status NIEOBECNA
+  I liczba Nieobecności Anny wyniesie 1
+  I Anna nadal może rezerwować samodzielnie
+
+Scenariusz: Blokada po drugiej Nieobecności
+  Zakładając że Anna Nowak ma jedną Nieobecność
+  Gdy Administrator oznaczy jej drugą Nieobecność
+  Wtedy Anna nie będzie mogła zarezerwować samodzielnie na stronie (RB-07)
+  I system pokaże jej komunikat z prośbą o kontakt telefoniczny z salonem
+
+Scenariusz: Zdjęcie blokady
+  Zakładając że Anna Nowak ma blokadę samodzielnej rezerwacji
+  Gdy Administrator zdejmie blokadę
+  Wtedy Anna znów będzie mogła rezerwować samodzielnie
+
+Scenariusz: Oznaczenie Nieobecności przed upływem Terminu
+  Zakładając że Termin Rezerwacji Anny Nowak jest w piątek 18.12.2026 o 10:00
+  Gdy Administrator w środę 16.12.2026 spróbuje oznaczyć Nieobecność
+  Wtedy system nie zmieni statusu Rezerwacji
+  I pokaże komunikat, że Termin jeszcze nie minął
+```
+
+### US-09: Konsultacja przed rozjaśnianiem
+
+**Jako** Klient **chcę**, żeby system wymagał Konsultacji przed rezerwacją rozjaśniania, **aby** fryzjerka mogła ocenić moje włosy, zanim zarezerwuję kilka godzin.
+
+- Wymagania: WF-11 · Reguły: RB-02 · Priorytet: M · Szacunek: M
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Rezerwacja po odbytej Konsultacji
+  Zakładając że Ewa Zielińska ma Rezerwację „Konsultacja” u Kasi w statusie ZREALIZOWANA
+  Gdy wybierze Usługę „Rozjaśnianie” u Kasi i Wolny termin
+  Wtedy system utworzy Rezerwację na „Rozjaśnianie”
+
+Scenariusz: Brak Konsultacji
+  Zakładając że Ewa Zielińska nie ma żadnej Rezerwacji „Konsultacja”
+  Gdy wybierze Usługę „Rozjaśnianie”
+  Wtedy system nie pozwoli zarezerwować Terminu (RB-02)
+  I zaproponuje Wolne terminy Usługi „Konsultacja”
+
+Scenariusz: Konsultacja jeszcze się nie odbyła
+  Zakładając że Ewa Zielińska ma Rezerwację „Konsultacja” w statusie POTWIERDZONA na piątek 18.12.2026
+  Gdy w środę 16.12.2026 wybierze Usługę „Rozjaśnianie”
+  Wtedy system nie pozwoli zarezerwować Terminu (RB-02)
+```
+
+### US-10: Katalog usług, Grafik dostępności i parametry rezerwowania
+
+**Jako** Administrator **chcę** prowadzić katalog Usług, Grafik dostępności Pracowników i parametry rezerwowania, **aby** strona rezerwacji pokazywała aktualną ofertę i godziny pracy.
+
+- Wymagania: WF-12, WF-13, WF-25 · Reguły: RB-03, RB-05 · Priorytet: M · Szacunek: L
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Dodanie Usługi z Czasem buforowym
+  Zakładając że Administrator jest zalogowany
+  Gdy doda Usługę „Koloryzacja”, 150 minut, 300 zł, Czas buforowy 30 minut, wykonywaną przez Kasię
+  Wtedy Usługa pojawi się na stronie rezerwacji
+  I Czas buforowy będzie liczony zgodnie z RB-05
+
+Scenariusz: Usługa bez czasu trwania
+  Zakładając że Administrator dodaje Usługę „Manicure”
+  Gdy pominie czas trwania
+  Wtedy system nie zapisze Usługi
+  I pokaże komunikat o wymaganym czasie trwania
+
+Scenariusz: Grafik stały i Wyjątek w grafiku
+  Zakładając że Basia pracuje w poniedziałki, środy i piątki w godzinach 9:00-17:00
+  Gdy Administrator doda Wyjątek w grafiku na środę 16.12.2026 w godzinach 12:00-20:00
+  Wtedy 16.12.2026 Wolne terminy Basi będą wyznaczane dla godzin 12:00-20:00
+  I w pozostałych dniach dla godzin 9:00-17:00
+
+Scenariusz: Odwołanie całego dnia w trakcie dnia
+  Zakładając że Basia ma w środę 9.12.2026 Wolne terminy na cały dzień
+  Gdy Administrator w środę 9.12.2026 o 8:30 oznaczy ten dzień jako Dzień wolny Basi
+  Wtedy Wolne terminy Basi na 9.12.2026 natychmiast znikną ze strony rezerwacji
+
+Scenariusz: Zmiana Horyzontu rezerwacji
+  Zakładając że Administrator ustawił Horyzont rezerwacji na 90 dni
+  Gdy Klient przegląda Wolne terminy we wtorek 8.12.2026
+  Wtedy najpóźniejszym pokazanym dniem jest 8.03.2027 (RB-03)
+
+Scenariusz: Niepoprawna wartość parametru
+  Zakładając że Administrator zmienia Minimalne wyprzedzenie
+  Gdy wpisze wartość ujemną
+  Wtedy system nie zapisze zmiany
+  I pokaże komunikat o niepoprawnej wartości
+```
+
+### US-11: Kalendarz Rezerwacji całego Usługodawcy
+
+**Jako** Administrator **chcę** widzieć jeden kalendarz Rezerwacji wszystkich Pracowników, **aby** nie pytać Pracowników, kto ma zapisane które godziny.
+
+- Wymagania: WF-14 · Priorytet: M · Szacunek: S
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Kalendarz dnia
+  Zakładając że w piątek 11.12.2026 Kasia ma Rezerwację o 10:00, a Ola o 14:00
+  Gdy Administrator otworzy kalendarz na ten dzień
+  Wtedy zobaczy obie Rezerwacje z Usługą, Klientem i Pracownikiem
+
+Scenariusz: Brak dostępu Pracownika do całego kalendarza
+  Zakładając że Kasia jest zalogowana jako Pracownik
+  Gdy spróbuje otworzyć kalendarz całego Usługodawcy
+  Wtedy system odmówi dostępu
+```
+
+### US-12: Widok dnia Pracownika
+
+**Jako** Pracownik **chcę** widzieć po zalogowaniu swój dzień z Rezerwacjami i numerem telefonu Klienta, **aby** nie dostawać rano zdjęcia kalendarza od właścicielki.
+
+- Wymagania: WF-15 · Priorytet: S · Szacunek: S
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Własny dzień Pracownika
+  Zakładając że Kasia ma w piątek 11.12.2026 Rezerwację Anny Nowak, telefon 600 100 200, o 10:00
+  I Ola ma Rezerwację tego dnia o 14:00
+  Gdy Kasia zaloguje się i otworzy widok tego dnia
+  Wtedy zobaczy Rezerwację Anny Nowak z numerem telefonu
+  I nie zobaczy Rezerwacji Oli
+
+Scenariusz: Ograniczone uprawnienia Pracownika
+  Zakładając że Kasia jest zalogowana jako Pracownik
+  Gdy spróbuje zmienić cenę Usługi „Koloryzacja” albo Grafik dostępności Oli
+  Wtedy system odmówi dostępu
+  I Kasia nie zobaczy cennika Usług
+```
+
+### US-13: Powiadomienia o Rezerwacji
+
+**Jako** Klient **chcę** dostawać potwierdzenie Rezerwacji i Przypomnienie przed Terminem, **aby** nie zapomnieć o umówionej Usłudze, a gdy wiadomość nie dotrze, Administrator ma to zobaczyć i zadzwonić.
+
+- Wymagania: WF-18, WF-19, WF-20 · Reguły: RB-08, RB-09 · Priorytet: M · Szacunek: L
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Potwierdzenie Rezerwacji
+  Zakładając że Anna Nowak ma adres e-mail anna.nowak@example.com
+  Gdy zarezerwuje Usługę
+  Wtedy dostanie potwierdzenie Rezerwacji e-mailem (RB-09)
+
+Scenariusz: Przypomnienie dzień przed Terminem
+  Zakładając że Anna Nowak ma Rezerwację w piątek 11.12.2026 o 10:00
+  Gdy nadejdzie czwartek 10.12.2026, godz. 18:00
+  Wtedy system wyśle Annie Przypomnienie (RB-09)
+
+Scenariusz: Rezerwacja złożona po godzinie Przypomnienia
+  Zakładając że Anna Nowak składa Rezerwację w czwartek 10.12.2026 o 19:00 na piątek 11.12.2026 o 10:00
+  Gdy Rezerwacja zostanie utworzona
+  Wtedy system nie wyśle Przypomnienia (RB-09)
+
+Scenariusz: Klient bez adresu e-mail
+  Zakładając że Zofia Wiśniewska ma telefon 600 200 300 i nie ma adresu e-mail
+  Gdy Administrator założy jej Rezerwację
+  Wtedy Zofia dostanie potwierdzenie SMS-em (RB-08)
+
+Scenariusz: Wybór Kanału powiadomienia dla typu Powiadomienia
+  Zakładając że Administrator ustawił dla Przypomnienia kanał SMS, a dla potwierdzenia e-mail
+  Gdy Anna Nowak zarezerwuje Usługę
+  Wtedy potwierdzenie dostanie e-mailem
+  I Przypomnienie dostanie SMS-em
+
+Scenariusz: Nieudana wysyłka Powiadomienia
+  Zakładając że wysłanie Powiadomienia o Rezerwacji Anny Nowak nie powiodło się
+  Gdy Administrator otworzy tę Rezerwację
+  Wtedy zobaczy oznaczenie, że Powiadomienie nie zostało wysłane
+  I zobaczy numer telefonu Anny Nowak
+
+Scenariusz: Udana wysyłka Powiadomienia
+  Zakładając że Powiadomienie o Rezerwacji Marii Kowalska zostało wysłane
+  Gdy Administrator otworzy tę Rezerwację
+  Wtedy nie zobaczy oznaczenia o nieudanej wysyłce
+```
+
+### US-14: Logowanie do panelu
+
+**Jako** Administrator albo Pracownik **chcę** zalogować się do panelu oraz zmienić albo zresetować hasło, **aby** mieć dostęp do swoich funkcji bez pomocy innych osób.
+
+- Wymagania: WF-22 · Priorytet: M · Szacunek: S
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Poprawne logowanie
+  Zakładając że Kasia ma konto Pracownika
+  Gdy poda poprawny login i hasło
+  Wtedy system pokaże jej widok dnia Pracownika
+
+Scenariusz: Błędne hasło
+  Zakładając że Kasia ma konto Pracownika
+  Gdy poda niepoprawne hasło
+  Wtedy system nie zaloguje jej
+  I pokaże komunikat o błędnych danych logowania
+
+Scenariusz: Reset hasła
+  Zakładając że Kasia zapomniała hasła
+  Gdy poprosi o reset hasła
+  Wtedy dostanie wiadomość z odnośnikiem do ustawienia nowego hasła
+```
 
 ## 3.4. Reguły biznesowe
 
