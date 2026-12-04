@@ -18,19 +18,19 @@
 | WF-10 | System powinien blokować samodzielną rezerwację na stronie dla Klienta, który ma dwie Nieobecności. Taki Klient może się umówić tylko przez Administratora.                                                                                                                  | System                   | S         | wywiad U-17, S-01                   | US-08      |
 | WF-11 | System musi nie pozwalać zapisać Klienta na Usługę wymagającą Konsultacji, dopóki Klient nie odbył Konsultacji. Konsultacja jest Usługą o czasie 15 minut i cenie 0 zł.                                                                                                      | Klient                   | M         | wywiad U-08, S-07                   | US-09      |
 | WF-12 | System musi umożliwiać Administratorowi prowadzenie katalogu Usług: nazwa, opis, czas trwania, cena, Czas buforowy, oznaczenie wymaganej Konsultacji i lista Pracowników wykonujących Usługę.                                                                                | Administrator            | M         | INT-01, wywiad U-08, U-11, U-29     | US-10      |
-| WF-13 | System musi umożliwiać Administratorowi ustalanie Grafiku dostępności Pracownika (stała podstawa tygodniowa), dodawanie Wyjątków w grafiku i Dni wolnych oraz odwołanie całego dnia Pracownika także w trakcie dnia. Wolne terminy tego dnia od razu znikają ze strony.      | Administrator            | M         | wywiad U-13                         | US-10      |
+| WF-13 | System musi umożliwiać Administratorowi ustalanie Grafiku dostępności Pracownika (stała podstawa tygodniowa), dodawanie Wyjątków w grafiku i Dni wolnych oraz odwołanie całego dnia Pracownika także w trakcie dnia. Wolne terminy tego dnia od razu znikają ze strony.      | Administrator            | M         | wywiad U-13                         | US-15      |
 | WF-14 | System musi pokazywać Administratorowi jeden kalendarz Rezerwacji całego Usługodawcy, ze wszystkimi Pracownikami.                                                                                                                                                            | Administrator            | M         | INT-01, wywiad U-01                 | US-11      |
 | WF-15 | System powinien pokazywać zalogowanemu Pracownikowi jego własny dzień z Rezerwacjami i numerem telefonu Klienta. Pracownik nie widzi cennika i nie edytuje Grafików dostępności.                                                                                             | Pracownik                | S         | INT-02, wywiad U-21                 | US-12      |
 | WF-16 | System mógłby prowadzić Kartotekę klientów z notatkami o Kliencie (numer farby, utleniacz, czas), widocznymi dla Administratora i Pracownika. Klient wskazał tę funkcję jako możliwą do pominięcia w pierwszej wersji.                                                       | Administrator, Pracownik | C         | wywiad U-18, S-01                   | -          |
 | WF-17 | Jeśli Kartoteka klientów wejdzie do zakresu (WF-16), system musi wyróżniać w niej uczulenia i choroby skóry Klienta tak, by Pracownik zauważył je przed rozpoczęciem Usługi. Sposób wyróżnienia projektujemy w dokumencie 07 w M4.                                           | Pracownik                | C         | wywiad U-20, S-01                   | -          |
 | WF-18 | System musi wysyłać Klientowi e-mailem Powiadomienia: potwierdzenie Rezerwacji, Przypomnienie przed Terminem i informację o Anulowaniu rezerwacji.                                                                                                                           | System                   | M         | INT-03, wywiad U-24, U-25           | US-13      |
 | WF-19 | System powinien wysyłać Powiadomienia także SMS-em i pozwalać wybrać Kanał powiadomienia dla każdego typu Powiadomienia. Klient bez adresu e-mail dostaje potwierdzenie i Przypomnienie SMS-em.                                                                              | System                   | S         | wywiad U-24, U-25, S-08, karta Z-01 | US-13      |
-| WF-20 | System powinien pokazywać Administratorowi przy Rezerwacji, że wysyłka Powiadomienia się nie udała, żeby mógł zadzwonić do Klienta.                                                                                                                                          | Administrator            | S         | wywiad U-26                         | US-13      |
-| WF-21 | System powinien pozwalać Administratorowi oznaczyć przy Rezerwacji, że zadatek został przyjęty poza systemem.                                                                                                                                                                | Administrator            | S         | wywiad S-09                         | -          |
+| WF-20 | System powinien pokazywać Administratorowi przy Rezerwacji, że wysyłka Powiadomienia się nie udała, żeby mógł zadzwonić do Klienta.                                                                                                                                          | Administrator            | S         | wywiad U-26                         | US-17      |
+| WF-21 | System powinien pozwalać Administratorowi oznaczyć przy Rezerwacji, że zadatek został przyjęty poza systemem.                                                                                                                                                                | Administrator            | S         | wywiad S-09                         | US-18      |
 | WF-22 | System musi umożliwiać Administratorowi i Pracownikowi logowanie, zmianę i reset hasła. Klient rezerwuje bez konta.                                                                                                                                                          | Administrator, Pracownik | M         | INT-01, INT-02, 1.5                 | US-14      |
 | WF-23 | System w tej wersji nie będzie przyjmował płatności ani zadatków online przy Rezerwacji.                                                                                                                                                                                     | Klient                   | W         | karta Z-01, wywiad S-06             | -          |
 | WF-24 | System w tej wersji nie będzie obsługiwał wielu lokalizacji jednego Usługodawcy.                                                                                                                                                                                             | Administrator            | W         | wywiad U-06                         | -          |
-| WF-25 | System musi umożliwiać Administratorowi ustawienie parametrów rezerwowania: strefy czasowej, Kroku terminu, Horyzontu rezerwacji, Minimalnego wyprzedzenia i Reguły anulowania.                                                                                              | Administrator            | M         | 1.5, wywiad U-09, U-10, U-15        | US-10      |
+| WF-25 | System musi umożliwiać Administratorowi ustawienie parametrów rezerwowania: strefy czasowej, Kroku terminu, Horyzontu rezerwacji, Minimalnego wyprzedzenia i Reguły anulowania.                                                                                              | Administrator            | M         | 1.5, wywiad U-09, U-10, U-15        | US-16      |
 
 Aktor „System” oznacza zachowanie automatyczne, bez działania któregokolwiek z aktorów z sekcji 1.4. Wymagania o priorytecie Could nie mają historyjek, bo historyjki piszemy dla zakresu Must i Should.
 
@@ -76,7 +76,7 @@ Scenariusz: Udana rezerwacja
   Gdy Klient wybierze tę Usługę, Kasię i ten Termin
   I poda imię Anna, nazwisko Nowak, telefon 600 100 200 i e-mail anna.nowak@example.com
   I zaznaczy zgodę na przetwarzanie danych
-  Wtedy system utworzy Rezerwację ze statusem wynikającym z RB-01
+  Wtedy system utworzy Rezerwację ze statusem POTWIERDZONA (RB-01)
   I godzina 10:00 przestanie być Wolnym terminem u Kasi
 
 Scenariusz: Brak wymaganych danych kontaktowych
@@ -194,7 +194,7 @@ Scenariusz: Rezerwacja zachodząca na trwającą Usługę
 Scenariusz: Rezerwacja dla Klienta bez e-maila
   Zakładając że Kasia ma Wolny termin w poniedziałek 14.12.2026 o 9:00 na „Strzyżenie damskie”
   Gdy Administrator założy Rezerwację dla Zofii Wiśniewskiej, telefon 600 200 300, bez adresu e-mail
-  Wtedy system utworzy Rezerwację ze statusem wynikającym z RB-01
+  Wtedy system utworzy Rezerwację ze statusem POTWIERDZONA (RB-01)
   I wybierze dla Zofii Wiśniewskiej wyłącznie kanał SMS (RB-08)
 
 Scenariusz: Brak numeru telefonu
@@ -268,10 +268,15 @@ Scenariusz: Oznaczenie pierwszej Nieobecności
   I Anna nadal może rezerwować samodzielnie
 
 Scenariusz: Blokada po drugiej Nieobecności
-  Zakładając że Anna Nowak ma jedną Nieobecność
+  Zakładając że Anna Nowak, telefon 600 100 200, ma jedną Nieobecność
   Gdy Administrator oznaczy jej drugą Nieobecność
-  Wtedy Anna nie będzie mogła zarezerwować samodzielnie na stronie (RB-07)
-  I system pokaże jej komunikat z prośbą o kontakt telefoniczny z salonem
+  Wtedy Anna dostanie blokadę samodzielnej rezerwacji (RB-07)
+
+Scenariusz: Klient z blokadą próbuje zarezerwować na stronie
+  Zakładając że Anna Nowak, telefon 600 100 200, ma blokadę samodzielnej rezerwacji
+  Gdy na publicznej stronie rezerwacji poda telefon 600 100 200 i kliknie „Zarezerwuj”
+  Wtedy system nie utworzy Rezerwacji (RB-07)
+  I pokaże komunikat z prośbą o kontakt telefoniczny z salonem
 
 Scenariusz: Zdjęcie blokady
   Zakładając że Anna Nowak ma blokadę samodzielnej rezerwacji
@@ -311,11 +316,11 @@ Scenariusz: Konsultacja jeszcze się nie odbyła
   Wtedy system nie pozwoli zarezerwować Terminu (RB-02)
 ```
 
-### US-10: Katalog usług, Grafik dostępności i parametry rezerwowania
+### US-10: Katalog Usług
 
-**Jako** Administrator **chcę** prowadzić katalog Usług, Grafik dostępności Pracowników i parametry rezerwowania, **aby** strona rezerwacji pokazywała aktualną ofertę i godziny pracy.
+**Jako** Administrator **chcę** prowadzić katalog Usług z czasem trwania, ceną i Czasem buforowym, **aby** strona rezerwacji pokazywała aktualną ofertę.
 
-- Wymagania: WF-12, WF-13, WF-25 · Reguły: RB-03, RB-05 · Priorytet: M · Szacunek: L
+- Wymagania: WF-12 · Reguły: RB-05 · Priorytet: M · Szacunek: M
 
 **Kryteria akceptacji:**
 
@@ -331,28 +336,6 @@ Scenariusz: Usługa bez czasu trwania
   Gdy pominie czas trwania
   Wtedy system nie zapisze Usługi
   I pokaże komunikat o wymaganym czasie trwania
-
-Scenariusz: Grafik stały i Wyjątek w grafiku
-  Zakładając że Basia pracuje w poniedziałki, środy i piątki w godzinach 9:00-17:00
-  Gdy Administrator doda Wyjątek w grafiku na środę 16.12.2026 w godzinach 12:00-20:00
-  Wtedy 16.12.2026 Wolne terminy Basi będą wyznaczane dla godzin 12:00-20:00
-  I w pozostałych dniach dla godzin 9:00-17:00
-
-Scenariusz: Odwołanie całego dnia w trakcie dnia
-  Zakładając że Basia ma w środę 9.12.2026 Wolne terminy na cały dzień
-  Gdy Administrator w środę 9.12.2026 o 8:30 oznaczy ten dzień jako Dzień wolny Basi
-  Wtedy Wolne terminy Basi na 9.12.2026 natychmiast znikną ze strony rezerwacji
-
-Scenariusz: Zmiana Horyzontu rezerwacji
-  Zakładając że Administrator ustawił Horyzont rezerwacji na 90 dni
-  Gdy Klient przegląda Wolne terminy we wtorek 8.12.2026
-  Wtedy najpóźniejszym pokazanym dniem jest 8.03.2027 (RB-03)
-
-Scenariusz: Niepoprawna wartość parametru
-  Zakładając że Administrator zmienia Minimalne wyprzedzenie
-  Gdy wpisze wartość ujemną
-  Wtedy system nie zapisze zmiany
-  I pokaże komunikat o niepoprawnej wartości
 ```
 
 ### US-11: Kalendarz Rezerwacji całego Usługodawcy
@@ -400,9 +383,9 @@ Scenariusz: Ograniczone uprawnienia Pracownika
 
 ### US-13: Powiadomienia o Rezerwacji
 
-**Jako** Klient **chcę** dostawać potwierdzenie Rezerwacji i Przypomnienie przed Terminem, **aby** nie zapomnieć o umówionej Usłudze, a gdy wiadomość nie dotrze, Administrator ma to zobaczyć i zadzwonić.
+**Jako** Klient **chcę** dostawać potwierdzenie Rezerwacji i Przypomnienie przed Terminem kanałem, który czytam, **aby** nie zapomnieć o umówionej Usłudze.
 
-- Wymagania: WF-18, WF-19, WF-20 · Reguły: RB-08, RB-09 · Priorytet: M · Szacunek: L
+- Wymagania: WF-18, WF-19 · Reguły: RB-08, RB-09 · Priorytet: M · Szacunek: M
 
 **Kryteria akceptacji:**
 
@@ -432,17 +415,6 @@ Scenariusz: Wybór Kanału powiadomienia dla typu Powiadomienia
   Gdy Anna Nowak zarezerwuje Usługę
   Wtedy potwierdzenie dostanie e-mailem
   I Przypomnienie dostanie SMS-em
-
-Scenariusz: Nieudana wysyłka Powiadomienia
-  Zakładając że wysłanie Powiadomienia o Rezerwacji Anny Nowak nie powiodło się
-  Gdy Administrator otworzy tę Rezerwację
-  Wtedy zobaczy oznaczenie, że Powiadomienie nie zostało wysłane
-  I zobaczy numer telefonu Anny Nowak
-
-Scenariusz: Udana wysyłka Powiadomienia
-  Zakładając że Powiadomienie o Rezerwacji Marii Kowalska zostało wysłane
-  Gdy Administrator otworzy tę Rezerwację
-  Wtedy nie zobaczy oznaczenia o nieudanej wysyłce
 ```
 
 ### US-14: Logowanie do panelu
@@ -469,6 +441,116 @@ Scenariusz: Reset hasła
   Zakładając że Kasia zapomniała hasła
   Gdy poprosi o reset hasła
   Wtedy dostanie wiadomość z odnośnikiem do ustawienia nowego hasła
+
+Scenariusz: Zmiana hasła
+  Zakładając że Kasia jest zalogowana jako Pracownik
+  Gdy poda obecne hasło i nowe hasło
+  Wtedy system zapisze nowe hasło
+  I przy następnym logowaniu dotychczasowe hasło nie zadziała
+
+Scenariusz: Zmiana hasła z błędnym obecnym hasłem
+  Zakładając że Kasia jest zalogowana jako Pracownik
+  Gdy poda niepoprawne obecne hasło i nowe hasło
+  Wtedy system nie zmieni hasła
+  I pokaże komunikat o błędnym obecnym haśle
+```
+
+### US-15: Grafik dostępności Pracownika
+
+**Jako** Administrator **chcę** ustalać Grafik dostępności Pracowników z Wyjątkami w grafiku i Dniami wolnymi, **aby** strona rezerwacji pokazywała tylko godziny, w których Pracownik naprawdę pracuje.
+
+- Wymagania: WF-13 · Priorytet: M · Szacunek: M
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Grafik stały i Wyjątek w grafiku
+  Zakładając że Basia pracuje w poniedziałki, środy i piątki w godzinach 9:00-17:00
+  Gdy Administrator doda Wyjątek w grafiku na środę 16.12.2026 w godzinach 12:00-20:00
+  Wtedy 16.12.2026 Wolne terminy Basi będą wyznaczane dla godzin 12:00-20:00
+  I w pozostałych dniach dla godzin 9:00-17:00
+
+Scenariusz: Odwołanie całego dnia w trakcie dnia
+  Zakładając że Basia ma w środę 9.12.2026 Wolne terminy na cały dzień
+  Gdy Administrator w środę 9.12.2026 o 8:30 oznaczy ten dzień jako Dzień wolny Basi
+  Wtedy Wolne terminy Basi na 9.12.2026 natychmiast znikną ze strony rezerwacji
+
+Scenariusz: Wyjątek w grafiku z niepoprawnymi godzinami
+  Zakładając że Administrator dodaje Wyjątek w grafiku Basi na środę 16.12.2026
+  Gdy poda godzinę rozpoczęcia 20:00 i godzinę zakończenia 12:00
+  Wtedy system nie zapisze Wyjątku w grafiku
+  I pokaże komunikat o niepoprawnym przedziale godzin
+```
+
+### US-16: Parametry rezerwowania
+
+**Jako** Administrator **chcę** ustawiać parametry rezerwowania, **aby** dopasować zasady zapisu do salonu bez udziału programisty.
+
+- Wymagania: WF-25 · Reguły: RB-03, RB-04 · Priorytet: M · Szacunek: S
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Zmiana Horyzontu rezerwacji
+  Zakładając że Administrator ustawił Horyzont rezerwacji na 90 dni
+  Gdy Klient przegląda Wolne terminy we wtorek 8.12.2026
+  Wtedy najpóźniejszym pokazanym dniem jest 8.03.2027 (RB-03)
+
+Scenariusz: Niepoprawna wartość parametru
+  Zakładając że Administrator zmienia Minimalne wyprzedzenie
+  Gdy wpisze wartość ujemną
+  Wtedy system nie zapisze zmiany
+  I pokaże komunikat o niepoprawnej wartości
+```
+
+### US-17: Nieudana wysyłka Powiadomienia
+
+**Jako** Administrator **chcę** widzieć przy Rezerwacji, że Powiadomienie nie zostało wysłane, **aby** zadzwonić do Klienta, zanim zapomni o wizycie.
+
+- Wymagania: WF-20 · Priorytet: S · Szacunek: S
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Nieudana wysyłka Powiadomienia
+  Zakładając że wysłanie Powiadomienia o Rezerwacji Anny Nowak nie powiodło się
+  Gdy Administrator otworzy tę Rezerwację
+  Wtedy zobaczy oznaczenie, że Powiadomienie nie zostało wysłane
+  I zobaczy numer telefonu Anny Nowak
+
+Scenariusz: Klient bez adresu e-mail przy awarii bramki SMS
+  Zakładając że Zofia Wiśniewska, telefon 600 200 300, nie ma adresu e-mail
+  I bramka SMS jest niedostępna
+  Gdy Administrator założy jej Rezerwację
+  Wtedy Rezerwacja zostanie zapisana
+  I przy Rezerwacji będzie widoczne oznaczenie, że potwierdzenie nie zostało wysłane
+
+Scenariusz: Udana wysyłka Powiadomienia
+  Zakładając że Powiadomienie o Rezerwacji Marii Kowalskiej zostało wysłane
+  Gdy Administrator otworzy tę Rezerwację
+  Wtedy nie zobaczy oznaczenia o nieudanej wysyłce
+```
+
+### US-18: Zadatek przyjęty poza systemem
+
+**Jako** Administrator **chcę** oznaczyć przy Rezerwacji, że zadatek został przyjęty poza systemem, **aby** dane o Rezerwacjach zgadzały się z tym, co faktycznie wpłynęło na kasę.
+
+- Wymagania: WF-21 · Priorytet: S · Szacunek: S
+
+**Kryteria akceptacji:**
+
+```gherkin
+Scenariusz: Oznaczenie przyjętego zadatku
+  Zakładając że Ewa Zielińska ma Rezerwację „Rozjaśnianie” u Kasi w piątek 18.12.2026 o 10:00
+  I zapłaciła w salonie zadatek 50 zł
+  Gdy Administrator oznaczy przy tej Rezerwacji przyjęty zadatek
+  Wtedy oznaczenie będzie widoczne przy Rezerwacji w kalendarzu Usługodawcy
+  I system nie przyjmie ani nie rozliczy żadnej płatności (WF-23)
+
+Scenariusz: Pracownik nie oznacza zadatku
+  Zakładając że Kasia jest zalogowana jako Pracownik
+  Gdy spróbuje oznaczyć przyjęty zadatek przy Rezerwacji Ewy Zielińskiej
+  Wtedy system odmówi dostępu
 ```
 
 ## 3.4. Reguły biznesowe
