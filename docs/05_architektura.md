@@ -7,18 +7,48 @@
 ## 5.2. Diagram kontekstu (C4, poziom 1)
 
 ```mermaid
-C4Context
-    title Diagram kontekstu – System rezerwacji
-    Person(klient, "Klient", "Rezerwuje zasoby")
-    Person(admin, "Administrator", "Zarządza zasobami")
-    System(sys, "System rezerwacji", "Umożliwia rezerwację zasobów")
-    System_Ext(mail, "Serwer e-mail", "Wysyła powiadomienia")
-    Rel(klient, sys, "Używa", "HTTPS")
-    Rel(admin, sys, "Konfiguruje", "HTTPS")
-    Rel(sys, mail, "Wysyła e-maile", "SMTP")
+
+
+flowchart LR
+    subgraph ACTORS["Użytkownicy systemu"]
+        direction TB
+        K["Klient<br/>Rezerwuje i anuluje wizyty"]
+        P["Pracownik<br/>Przegląda swój grafik"]
+        A["Administrator
+Właścicielka lub recepcja
+Zarządza usługami, pracownikami,
+grafikami, kartoteką i konfiguracją"]
+    end
+
+    SYS["SYSTEM REZERWACJI WIZYT<br/>Obsługa rezerwacji wizyt w salonie"]
+
+    subgraph EXTERNAL["Systemy zewnętrzne"]
+        direction TB
+        MAIL["Serwer poczty elektronicznej"]
+        SMS["Bramka SMS"]
+    end
+
+    K -->|"HTTPS: rezerwacje i anulowanie"| SYS
+    P -->|"HTTPS: przeglądanie grafiku"| SYS
+    A -->|"HTTPS: zarządzanie systemem"| SYS
+
+    SYS -->|"SMTP: wysyłanie powiadomień"| MAIL
+    SYS -->|"API operatora: wysyłanie SMS"| SMS
+
+
 ```
 
 <!-- Jeśli C4Context nie renderuje się poprawnie, użyjcie flowchart z opisanymi węzłami. -->
+
+
+### Tabela systemów zewnętrznych
+
+| System | Co przekazujemy | Kierunek | Zachowanie przy awarii |
+|---|---|---|---|
+| Serwer poczty elektronicznej | Adres e-mail klienta, imię klienta (jeśli jest wykorzystywane w treści wiadomości), datę i godzinę wizyty, nazwę usługi, imię pracownika (jeśli jest potrzebne) oraz informację o statusie rezerwacji. | System rezerwacji → serwer poczty elektronicznej (SMTP) | Niedostępność serwera poczty nie blokuje utworzenia rezerwacji. Rezerwacja zostaje zapisana w systemie, a nieudana wiadomość otrzymuje status i trafia do ponownej wysyłki. Administrator widzi informację o błędzie przy rezerwacji. Po przywróceniu dostępności system ponawia próbę wysłania wiadomości. |
+| Bramka SMS | Numer telefonu klienta oraz treść wiadomości zawierającą datę i godzinę wizyty, nazwę usługi oraz imię pracownika, jeśli jest potrzebne. | System rezerwacji → bramka SMS (API operatora) | Niedostępność bramki SMS nie blokuje utworzenia rezerwacji. Rezerwacja zostaje zapisana, a nieudana wiadomość zostaje oznaczona do ponownej wysyłki i jest widoczna administratorowi przy rezerwacji. Klient z adresem e-mail może otrzymać powiadomienie drugim kanałem. Klient bez adresu e-mail nie otrzyma powiadomienia, dlatego administrator musi zobaczyć taką rezerwację i zadzwonić do klienta. |
+
+
 
 ## 5.3. Diagram kontenerów (C4, poziom 2)
 
