@@ -7,17 +7,12 @@
 ## 5.2. Diagram kontekstu (C4, poziom 1)
 
 ```mermaid
-
-
 flowchart LR
     subgraph ACTORS["Użytkownicy systemu"]
         direction TB
-        K["Klient<br/>Rezerwuje i anuluje wizyty"]
-        P["Pracownik<br/>Przegląda swój grafik"]
-        A["Administrator
-Właścicielka lub recepcja
-Zarządza usługami, pracownikami,
-grafikami, kartoteką i konfiguracją"]
+        K["Klient<br/>Rezerwuje i anuluje wizyty, bez konta"]
+        P["Pracownik<br/>Przegląda swój dzień z Rezerwacjami"]
+        A["Administrator<br/>Właścicielka lub recepcja<br/>Zarządza Usługami, Pracownikami,<br/>Grafikami, Rezerwacjami i konfiguracją"]
     end
 
     SYS["SYSTEM REZERWACJI WIZYT<br/>Obsługa rezerwacji wizyt w salonie"]
@@ -28,27 +23,27 @@ grafikami, kartoteką i konfiguracją"]
         SMS["Bramka SMS"]
     end
 
-    K -->|"HTTPS: rezerwacje i anulowanie"| SYS
-    P -->|"HTTPS: przeglądanie grafiku"| SYS
-    A -->|"HTTPS: zarządzanie systemem"| SYS
+    K -->|"HTTPS: wybór Usługi, Pracownika i Terminu,<br/>dane kontaktowe, Link do anulowania"| SYS
+    P -->|"HTTPS: logowanie, widok dnia<br/>z Rezerwacjami i telefonem Klienta"| SYS
+    A -->|"HTTPS: Rezerwacje telefoniczne, kalendarz,<br/>Usługi, Grafiki, parametry, status wysyłki"| SYS
 
-    SYS -->|"SMTP: wysyłanie powiadomień"| MAIL
-    SYS -->|"API operatora: wysyłanie SMS"| SMS
+    SYS -->|"SMTP: treść Powiadomienia<br/>i adres e-mail Klienta"| MAIL
+    SYS -->|"API operatora: treść Powiadomienia<br/>i numer telefonu Klienta"| SMS
 
-
+    MAIL -.->|"e-mail: potwierdzenie, Przypomnienie,<br/>informacja o Anulowaniu rezerwacji"| K
+    SMS -.->|"SMS: potwierdzenie, Przypomnienie,<br/>informacja o Anulowaniu rezerwacji"| K
 ```
 
-<!-- Jeśli C4Context nie renderuje się poprawnie, użyjcie flowchart z opisanymi węzłami. -->
-
+Linie ciągłe to komunikacja z systemem, przerywane to dostarczenie Powiadomienia do Klienta poza systemem. Odpowiedź serwera poczty i bramki SMS (przyjęcie albo odrzucenie wiadomości) jest podstawą statusu wysyłki widocznego dla Administratora (WF-20).
 
 ### Tabela systemów zewnętrznych
 
-| System | Co przekazujemy | Kierunek | Zachowanie przy awarii |
-|---|---|---|---|
-| Serwer poczty elektronicznej | Adres e-mail klienta, imię klienta (jeśli jest wykorzystywane w treści wiadomości), datę i godzinę wizyty, nazwę usługi, imię pracownika (jeśli jest potrzebne) oraz informację o statusie rezerwacji. | System rezerwacji → serwer poczty elektronicznej (SMTP) | Niedostępność serwera poczty nie blokuje utworzenia rezerwacji. Rezerwacja zostaje zapisana w systemie, a nieudana wiadomość otrzymuje status i trafia do ponownej wysyłki. Administrator widzi informację o błędzie przy rezerwacji. Po przywróceniu dostępności system ponawia próbę wysłania wiadomości. |
-| Bramka SMS | Numer telefonu klienta oraz treść wiadomości zawierającą datę i godzinę wizyty, nazwę usługi oraz imię pracownika, jeśli jest potrzebne. | System rezerwacji → bramka SMS (API operatora) | Niedostępność bramki SMS nie blokuje utworzenia rezerwacji. Rezerwacja zostaje zapisana, a nieudana wiadomość zostaje oznaczona do ponownej wysyłki i jest widoczna administratorowi przy rezerwacji. Klient z adresem e-mail może otrzymać powiadomienie drugim kanałem. Klient bez adresu e-mail nie otrzyma powiadomienia, dlatego administrator musi zobaczyć taką rezerwację i zadzwonić do klienta. |
+Pełny opis współpracy, ograniczeń i decyzji: sekcje [1.6.1](01_wizja_i_zakres.md#161-serwer-poczty-elektronicznej) i [1.6.2](01_wizja_i_zakres.md#162-bramka-sms).
 
-
+| System                       | Co przekazujemy                                                                                       | Kierunek                                                                           | Zachowanie przy awarii                                                                                                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Serwer poczty elektronicznej | Adres e-mail i imię Klienta, data i godzina Terminu, nazwa Usługi, imię Pracownika, Status rezerwacji | System → serwer (SMTP); w odpowiedzi przyjęcie albo odrzucenie wiadomości          | Rezerwacja zostaje zapisana; wiadomość dostaje status nieudanej wysyłki, widoczny przy Rezerwacji, i jest wysyłana ponownie (WNF-05).                                 |
+| Bramka SMS                   | Numer telefonu Klienta i treść wiadomości: data i godzina Terminu, nazwa Usługi, imię Pracownika      | System → bramka (API operatora); w odpowiedzi przyjęcie albo odrzucenie wiadomości | Jak wyżej. Klient z adresem e-mail może dostać Powiadomienie drugim kanałem; Klienta bez adresu e-mail Administrator widzi przy Rezerwacji i musi do niego zadzwonić. |
 
 ## 5.3. Diagram kontenerów (C4, poziom 2)
 
